@@ -1,0 +1,21 @@
+---
+- name: Backup and audit network devices
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Collect running configuration
+      ansible.builtin.raw: show running-config
+      register: running_cfg
+    - name: Save running configuration locally
+      delegate_to: localhost
+      ansible.builtin.copy:
+        content: "{{ running_cfg.stdout }}"
+        dest: "./backups/{{ inventory_hostname }}_running_config.txt"
+    - name: Collect interface summary
+      ansible.builtin.raw: show interface status
+      register: interface_status
+    - name: Save interface status locally
+      delegate_to: localhost
+      ansible.builtin.copy:
+        content: "{{ interface_status.stdout }}"
+        dest: "./backups/{{ inventory_hostname }}_interface_status.txt"

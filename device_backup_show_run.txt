@@ -1,0 +1,6 @@
+Gi1/0 access vlan 10 up
+Gi1/1 access vlan 10 up
+Gi1/2 access vlan 20 down
+Gi1/3 access vlan 1 up
+Gi1/24 trunk vlan 1 up
+Gi1/25 trunk vlan 100 up

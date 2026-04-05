@@ -1,0 +1,7 @@
+port,mode,vlan,status
+Gi1/0,access,10,up
+Gi1/1,access,10,up
+Gi1/2,access,20,down
+Gi1/3,access,1,up
+Gi1/24,trunk,1,up
+Gi1/25,trunk,100,up
